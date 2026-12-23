@@ -1,15 +1,27 @@
 {
-  "exclude": true,
-  "display_name": "My Project",
-  "category": "Apps",
-  "fallback_description": "What this project does.",
+  "exclude": false,
+  "display_name": "HELIX TUI",
+  "abbreviation": "HT",
+  "category": "Developer Tools",
+  "fallback_description": "Reusable three-pane terminal UI engine for PowerShell 5.1 and 7+ scripts \u2014 fully configurable frame, item-driven runner, controls, and retained console pane; embed it in your own scripts.",
   "featured": false,
-  "docs_title": "My Project Docs",
-  "docs_url": "https://example.com/",
-  "icon": ".github/branding/logo/png/my-project-256x256-dark.png",
-  "icon_light": ".github/branding/logo/png/my-project-256x256-light.png",
+  "docs_title": "HELIX TUI Docs",
+  "docs_url": "https://helix-tui.helix-origin.club/",
+  "icon": ".github/branding/logo/png/helix-tui-256x256-dark.png",
+  "icon_light": ".github/branding/logo/png/helix-tui-256x256-light.png",
   "preview_image": ".github/branding/social/github-social-preview-1280x640-dark.png",
   "preview_image_light": ".github/branding/social/github-social-preview-1280x640-light.png",
-  "platforms": ["Windows", "macOS", "Linux"],
-  "topics": ["helix-origin"]
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "topics": [
+    "helix-origin",
+    "powershell",
+    "tui",
+    "console-ui",
+    "library",
+    "pwsh"
+  ]
 }

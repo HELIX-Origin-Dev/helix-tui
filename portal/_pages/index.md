@@ -1,40 +1,40 @@
 ---
-title: "HELIX Test Lab Documentation"
-description: "Documentation for HELIX Test Lab — the org's reusable cross-platform test gate (Windows and Linux), gate profiles, global standards suite, and secrets model."
+title: "HELIX TUI Documentation"
+description: "Documentation for HELIX TUI — the reusable three-pane terminal UI engine for PowerShell 5.1 and 7+ scripts: configuration, item-driven runner, controls, and examples."
 permalink: /
 layout: docs
 book: docs
 modal: false
 hero:
   eyebrow: HELIX Origin • Documentation
-  title: "HELIX Test Lab"
-  lead: "HELIX Test Lab is the org's reusable cross-platform test gate: per-framework profiles and runners executed identically in CI on Windows and Linux and locally against any clone."
+  title: "HELIX TUI"
+  lead: "HELIX TUI is the reusable three-pane terminal UI engine for PowerShell 5.1 and 7+ scripts: import it once, supply your entries, and it owns rendering, navigation, and the console pane."
   actions:
     - label: "Getting Started"
-      url: /developer/getting-started/
+      url: /user/getting-started/
       style: primary
     - label: GitHub Repository
-      url: https://github.com/HELIX-Origin-Dev/helix-test-lab
+      url: https://github.com/HELIX-Origin-Dev/helix-tui
 ---
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="/assets/img/readme-banner-1280x320-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="/assets/img/readme-banner-1280x320-light.png" />
-    <img alt="HELIX Test Lab Banner" src="/assets/img/readme-banner-1280x320-dark.png" width="100%" />
+    <img alt="HELIX TUI Banner" src="/assets/img/readme-banner-1280x320-dark.png" width="100%" />
   </picture>
 </p>
 
-**HELIX Test Lab** is HELIX Origin's own internal test infrastructure: the test gate every HELIX Origin repository runs through. It exists for the org's own repos and workflows and is primarily for org-internal use; the project is **excluded from the org hub catalog** by design, and this site is its own documentation surface. App repos carry no test logic of their own — each ships a thin `ci.yml` naming a gate profile, and the lab executes quality validation on Windows and Linux alongside a global org-standards suite (file conventions, secret scans, platform discipline, workflow validity), without consuming macOS runners or packaging anything.
+**HELIX TUI** is the proven three-pane terminal UI from the HELIX PowerShell tools, preserved as an embeddable module so any PowerShell script can use it: your script supplies the entries (label, detail, optional action), and HELIX TUI renders the frame — actions list, details & status, retained console pane, and bottom key bar — handles navigation with content-diff redraws, and runs your actions in the caller's session. Titles, colors, glyphs, pane ratios, and minimum sizes are all configuration, set in code or loaded from JSON.
 
 ```mermaid
 flowchart LR
-    Repo["Target Repo ci.yml"] --> Matrix["test-matrix.yml"]
-    Matrix --> Resolve["matrix.mjs<br/>(Windows / Linux)"]
-    Resolve --> Gate["gate.mjs"]
-    Gate --> Audit["audit.mjs<br/>(org standards)"]
-    Gate --> Steps["Profile Steps<br/>(typecheck · lint · test · smoke)"]
+    Items["Your items<br/>Label / Detail / Action"] --> Runner["Invoke-HelixTui<br/>navigation + keys"]
+    Runner --> Draw["Draw-ThreePane<br/>diff-only row updates"]
+    Runner --> Action["Item Action scriptblock<br/>(on Enter)"]
+    Action --> Console["Console pane<br/>returned lines"]
+    Console --> Draw
 ```
 
-- **User docs:** [Getting Started](/user/getting-started/) · [Running the Gate](/user/running-the-gate/)
-- **Developer docs:** [Getting Started](/developer/getting-started/) · [Architecture](/developer/architecture/) · [Secrets](/developer/secrets/) · [Testing & CI](/developer/testing-and-ci/)
+- **User docs:** [Getting Started](/user/getting-started/) · [TUI Layout & Usage](/user/tui/) · [Command Reference](/user/cli-reference/)
+- **Developer docs:** [Architecture](/developer/architecture/) · [Testing & CI](/developer/testing-and-ci/)

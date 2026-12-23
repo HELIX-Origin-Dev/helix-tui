@@ -1,6 +1,6 @@
 ---
-title: My Site — Docs
-description: Documentation entry point — a featured guide plus per-project documentation cards.
+title: "HELIX TUI Docs"
+description: "HELIX TUI documentation — getting started, TUI layout and usage, command reference, architecture, and testing."
 permalink: /docs/
 layout: entry
 modal: false
@@ -10,27 +10,24 @@ nav_order: 2
 hero:
   eyebrow: Documentation
   title: Docs
-  lead: Pick a guide below — the featured card is the wide entry point, followed by the project documentation grid.
+  lead: Everything for embedding the HELIX three-pane TUI in your own PowerShell scripts — start with Getting Started, then the layout/usage guide and command reference.
   actions:
     - label: ← Back to Portal
       url: /
       style: primary
 
-# Entry layout front matter (no blocks: array needed): the
-# featured card spans the full display width, the catalog grid
-# follows. Replace with your own docs set and docs_sites entries.
 featured:
-  title: Guide Title
-  description: Replace with your own featured documentation set — install, configure, and developer reference pages live behind this card.
+  title: "Getting Started"
+  description: "Import HELIX TUI, supply your first items, and run the bundled examples — requirements, first run, and configuration in one page."
   icon: /assets/img/logo.svg
-  badge: Node.js
+  badge: PowerShell
   category: Documentation
   tags: [guide, reference]
   actions:
     - label: Read the docs
-      url: /docs/guide/
+      url: /user/getting-started/
       style: primary
 
 catalog: true
-catalog_title: Project Documentation
+catalog_title: HELIX TUI Documentation
 ---
