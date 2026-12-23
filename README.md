@@ -1,4 +1,15 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/helix-tui/main/.github/branding/banners/readme-banner-1280x320-dark.png" alt="HELIX TUI Banner" width="100%" />
+</p>
+
 # HELIX TUI
+
+<p>
+  <a href="https://github.com/HELIX-Origin-Dev/helix-tui/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/helix-tui/ci.yml?branch=main&amp;label=CI&amp;style=plastic&amp;labelColor=090b12" alt="CI" height="22" /></a>
+  <a href="https://helix-tui.helix-origin.club/"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/helix-tui/pages.yml?branch=main&amp;label=Docs&amp;style=plastic&amp;labelColor=090b12" alt="Docs" height="22" /></a>
+  <a href="https://github.com/HELIX-Origin-Dev/helix-tui/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/helix-tui?display_name=tag&amp;label=Release&amp;style=plastic&amp;labelColor=090b12&amp;color=f43f5e" alt="Release" height="22" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8?style=plastic&amp;labelColor=090b12" alt="License: MIT" height="22" /></a>
+</p>
 
 > [!WARNING]
 > **Work in progress (WIP).** HELIX TUI is under active development and not yet released: the PowerShell module is scaffolded and smoke-tested, but APIs may change and the Node and other-ecosystem packages do not exist yet — don't depend on it in production scripts yet.

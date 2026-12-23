@@ -1,4 +1,4 @@
-Set-StrictMode -Version Latest
+﻿Set-StrictMode -Version Latest
 
 # App.psm1 — item-driven HELIX TUI runner.
 #
@@ -90,6 +90,7 @@ function Invoke-HelixTui {
     }
 
     $selected = 0
+    try {
     while ($true) {
         $leftLines = @(for ($i = 0; $i -lt $items.Count; $i++) {
             if ($i -eq $selected) { "> $($items[$i].Label)" } else { "  $($items[$i].Label)" }
@@ -97,7 +98,10 @@ function Invoke-HelixTui {
         $detailLines = @($items[$selected].DetailLines)
         if ($detailLines.Count -eq 0) { $detailLines = @('(no detail configured for this item)') }
 
-        $null = Draw-ThreePane -Key "helix-tui-$selected-of-$($items.Count)" -Title $Title `
+        # Stable draw key while navigating: changing it would force a
+        # full Clear-Host redraw. Selection/detail changes are handled
+        # by the engine's content-diff path.
+        $null = Draw-ThreePane -Key 'helix-tui' -Title $Title `
             -RightText (Get-TuiRightText) -LeftTitle $LeftTitle -LeftLines $leftLines `
             -DetailLines $detailLines -BottomLeft $BottomLeft -BottomRight $BottomRight
 
@@ -124,6 +128,9 @@ function Invoke-HelixTui {
         } elseif ($key.Key -eq [ConsoleKey]::Q -or $key.Key -eq [ConsoleKey]::Escape) {
             break
         }
+    }
+    } finally {
+        Set-TuiCursorVisible $true
     }
     return $items[$selected]
 }

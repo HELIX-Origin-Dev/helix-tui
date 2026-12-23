@@ -618,6 +618,11 @@ function Reset-TuiFrame {
     $script:FrameDrawn = $false
 }
 
+function Set-TuiCursorVisible {
+    param([bool]$Visible)
+    try { [Console]::CursorVisible = $Visible } catch { }
+}
+
 function Get-TuiGeometry {
     param([int]$TermWidth, [int]$TermHeight)
     $marginX = 1
@@ -656,6 +661,10 @@ function Draw-ThreePane {
     $cfg = $null
     if (Get-Command Get-HelixTuiConfig -ErrorAction SilentlyContinue) { $cfg = Get-HelixTuiConfig }
     $consolePlaceholder = $(if ($cfg) { [string]$cfg.ConsolePlaceholder } else { '(no output yet — run an action)' })
+    # Hide the cursor for the whole draw: a visible cursor teleporting
+    # between rewritten rows is the main source of nav glitch/flicker.
+    # Callers restore it on exit (Invoke-HelixTui finally block).
+    Set-TuiCursorVisible $false
     $glyphs = ConvertTo-FrameGlyphs (Get-TuiGlyphs)
     $size = Get-TuiSize
     if ($script:FrameDrawn -and ($size.Width -ne $script:DrawnW -or $size.Height -ne $script:DrawnH)) {
@@ -700,6 +709,9 @@ function Draw-ThreePane {
             $script:PrevBottom = $bottomKey
         }
     }
+    # Park the (hidden) cursor on the always-blank last row so no
+    # caret is ever left blinking mid-frame between keypresses.
+    try { [Console]::SetCursorPosition(0, [Math]::Max(0, $size.Height - 1)) } catch { }
     return $geo
 }
 
@@ -709,5 +721,5 @@ Export-ModuleMember -Function @(
     'Get-DisplayedRows', 'Update-BoxContent', 'Format-BoxLine', 'Wrap-TextLines',
     'Get-ColorSegments', 'Limit-ColorSegments', 'Write-ColorizedRow', 'Format-ProgressLines',
     'Wait-TuiSizeStable', 'ConvertTo-FrameGlyphs', 'Get-TuiGeometry', 'Draw-ThreePane',
-    'Add-TuiConsoleLine', 'Reset-TuiFrame'
+    'Add-TuiConsoleLine', 'Reset-TuiFrame', 'Set-TuiCursorVisible'
 )

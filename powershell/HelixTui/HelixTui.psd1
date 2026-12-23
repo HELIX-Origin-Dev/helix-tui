@@ -17,7 +17,7 @@
         'Get-DisplayedRows', 'Update-BoxContent', 'Format-BoxLine', 'Wrap-TextLines',
         'Get-ColorSegments', 'Limit-ColorSegments', 'Write-ColorizedRow', 'Format-ProgressLines',
         'Wait-TuiSizeStable', 'ConvertTo-FrameGlyphs', 'Get-TuiGeometry', 'Draw-ThreePane',
-        'Add-TuiConsoleLine', 'Reset-TuiFrame',
+        'Add-TuiConsoleLine', 'Reset-TuiFrame', 'Set-TuiCursorVisible',
         'Read-TuiKey', 'Read-TuiConfirmation', 'Read-TuiTextInput',
         'Show-FolderPickerDialog', 'Invoke-TuiMultiSelectList', 'Get-TuiRightText',
         'ConvertTo-HelixTuiItem', 'Invoke-HelixTui'

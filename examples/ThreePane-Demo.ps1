@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     HELIX TUI demo: supply ENTRIES, the TUI owns the loop.
 

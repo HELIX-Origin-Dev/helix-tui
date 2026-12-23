@@ -27,7 +27,7 @@ Assert-True ($null -ne $mod) 'module imports'
 $required = @(
     'Get-HelixTuiConfig', 'Set-HelixTuiConfig', 'Reset-HelixTuiConfig', 'Import-HelixTuiConfig',
     'Invoke-HelixTui', 'ConvertTo-HelixTuiItem',
-    'Draw-ThreePane', 'Add-TuiConsoleLine', 'Reset-TuiFrame', 'Get-TuiGeometry',
+    'Draw-ThreePane', 'Add-TuiConsoleLine', 'Reset-TuiFrame', 'Set-TuiCursorVisible', 'Get-TuiGeometry',
     'Read-TuiKey', 'Read-TuiConfirmation', 'Read-TuiTextInput',
     'Invoke-TuiMultiSelectList', 'Show-FolderPickerDialog', 'Get-TuiRightText',
     'Get-TuiGlyphs', 'Wrap-TextLines'
@@ -84,6 +84,11 @@ Assert-True (@((Get-HelixTuiConfig).Items).Count -eq 0) 'config reset clears Ite
 
 $glyphs = Get-TuiGlyphs
 Assert-True ($null -ne $glyphs) 'glyphs resolve'
+
+# Cursor toggle must never throw (redirected hosts included).
+Set-TuiCursorVisible $false
+Set-TuiCursorVisible $true
+Assert-True $true 'Set-TuiCursorVisible no-throw'
 
 $demo = Join-Path $repoRoot 'examples\ThreePane-Demo.ps1'
 $tokens = $null; $errors = $null

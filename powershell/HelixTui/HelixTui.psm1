@@ -1,4 +1,4 @@
-# HelixTui.psm1 — HELIX TUI root module (PowerShell 5.1 & 7+).
+﻿# HelixTui.psm1 — HELIX TUI root module (PowerShell 5.1 & 7+).
 #
 # Loads the shared three-pane engine (Engine\Theme.psm1,
 # Engine\Frame.psm1, Engine\Controls.psm1) preserved from the HELIX
@@ -35,7 +35,7 @@ Export-ModuleMember -Function @(
     'Get-DisplayedRows', 'Update-BoxContent', 'Format-BoxLine', 'Wrap-TextLines',
     'Get-ColorSegments', 'Limit-ColorSegments', 'Write-ColorizedRow', 'Format-ProgressLines',
     'Wait-TuiSizeStable', 'ConvertTo-FrameGlyphs', 'Get-TuiGeometry', 'Draw-ThreePane',
-    'Add-TuiConsoleLine', 'Reset-TuiFrame',
+    'Add-TuiConsoleLine', 'Reset-TuiFrame', 'Set-TuiCursorVisible',
     # Controls.psm1
     'Read-TuiKey', 'Read-TuiConfirmation', 'Read-TuiTextInput',
     'Show-FolderPickerDialog', 'Invoke-TuiMultiSelectList', 'Get-TuiRightText',

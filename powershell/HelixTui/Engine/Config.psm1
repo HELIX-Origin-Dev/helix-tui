@@ -1,4 +1,4 @@
-Set-StrictMode -Version Latest
+﻿Set-StrictMode -Version Latest
 
 # Config.psm1 — HELIX TUI configuration singleton.
 #
