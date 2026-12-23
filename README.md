@@ -11,9 +11,6 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8?style=plastic&amp;labelColor=090b12" alt="License: MIT" height="22" /></a>
 </p>
 
-> [!WARNING]
-> **Work in progress (WIP).** HELIX TUI is under active development and not yet released: the PowerShell module is scaffolded and smoke-tested, but APIs may change and the Node and other-ecosystem packages do not exist yet — don't depend on it in production scripts yet.
-
 **HELIX TUI** is the reusable three-pane terminal UI engine from the HELIX PowerShell tools, packaged so any PowerShell script can embed it: install/import the module once, then call its functions directly from your own loop.
 
 The frame is the proven three-pane layout — actions list (left), details & status (right), retained console output (bottom full-width), plus a 53px-style bottom key bar in console terms — with Unicode or ASCII glyphs, size-stable redraws, and content-only row updates between full draws.
@@ -27,7 +24,7 @@ The frame is the proven three-pane layout — actions list (left), details & sta
 - **Node** — reserved for a future release (not in 0.1.0): will publish to GitHub Packages for npm users and be more advanced than the PowerShell ones because Node can do far more with a TUI.
 - Additional GitHub Packages ecosystems (Ruby/RubyGems, Java via Maven/Gradle, .NET via NuGet, Docker/OCI via ghcr.io) are likewise reserved for future releases as registry support allows.
 
-Versioning: HELIX TUI stays at **0.1.0** until its initial release actually exists — no version bumps on assumption. The initial release is gated on the maintainer testing the module in a real PowerShell script.
+Versioning: HELIX TUI is at **0.1.0** (initial release shipped after testing in a real PowerShell script) — no version bumps on assumption; versions change only at actual releases.
 
 ## Usage (PowerShell)
 
