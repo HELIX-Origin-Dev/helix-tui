@@ -9,9 +9,11 @@
 Set-StrictMode -Version Latest
 
 $engineFiles = @(
+    (Join-Path $PSScriptRoot 'Engine\Config.psm1')
     (Join-Path $PSScriptRoot 'Engine\Theme.psm1')
     (Join-Path $PSScriptRoot 'Engine\Frame.psm1')
     (Join-Path $PSScriptRoot 'Engine\Controls.psm1')
+    (Join-Path $PSScriptRoot 'Engine\App.psm1')
 )
 foreach ($engineFile in $engineFiles) {
     if (-not (Test-Path -LiteralPath $engineFile)) {
@@ -21,6 +23,8 @@ foreach ($engineFile in $engineFiles) {
 }
 
 Export-ModuleMember -Function @(
+    # Config.psm1
+    'Get-HelixTuiConfig', 'Set-HelixTuiConfig', 'Reset-HelixTuiConfig', 'Import-HelixTuiConfig',
     # Theme.psm1
     'Get-TuiGlyphs', 'Get-ConsoleDimensions', 'Format-TruncatedText', 'Get-RiskColor',
     'Write-TuiPanelTop', 'Write-TuiPanelBottom', 'Write-TuiPanelEmptyRow', 'Write-TuiPanelTextRow',
@@ -34,5 +38,7 @@ Export-ModuleMember -Function @(
     'Add-TuiConsoleLine', 'Reset-TuiFrame',
     # Controls.psm1
     'Read-TuiKey', 'Read-TuiConfirmation', 'Read-TuiTextInput',
-    'Show-FolderPickerDialog', 'Invoke-TuiMultiSelectList', 'Get-TuiRightText'
+    'Show-FolderPickerDialog', 'Invoke-TuiMultiSelectList', 'Get-TuiRightText',
+    # App.psm1
+    'ConvertTo-HelixTuiItem', 'Invoke-HelixTui'
 )

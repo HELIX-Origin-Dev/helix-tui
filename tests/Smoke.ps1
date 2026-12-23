@@ -25,6 +25,8 @@ $mod = Get-Module HelixTui
 Assert-True ($null -ne $mod) 'module imports'
 
 $required = @(
+    'Get-HelixTuiConfig', 'Set-HelixTuiConfig', 'Reset-HelixTuiConfig', 'Import-HelixTuiConfig',
+    'Invoke-HelixTui', 'ConvertTo-HelixTuiItem',
     'Draw-ThreePane', 'Add-TuiConsoleLine', 'Reset-TuiFrame', 'Get-TuiGeometry',
     'Read-TuiKey', 'Read-TuiConfirmation', 'Read-TuiTextInput',
     'Invoke-TuiMultiSelectList', 'Show-FolderPickerDialog', 'Get-TuiRightText',
@@ -37,6 +39,48 @@ foreach ($name in $required) {
 $geo = Get-TuiGeometry -TermWidth 120 -TermHeight 40
 Assert-True ($geo.ContentW -gt 0 -and $geo.ListWidth -gt 0 -and $geo.DetailWidth -gt 0) 'geometry positive dims'
 Assert-True (($geo.ListWidth + 1 + $geo.DetailWidth) -eq $geo.ContentW) 'geometry panes sum to content width'
+
+# Configuration: defaults, Set-, JSON import, Reset-.
+$defaults = Reset-HelixTuiConfig
+Assert-True ([Math]::Abs([double]$defaults.ListRatio - 0.38) -lt 0.001) 'config default ListRatio'
+Set-HelixTuiConfig -ListRatio 0.5 -DetailTitle 'SMOKE' | Out-Null
+$geoWide = Get-TuiGeometry -TermWidth 120 -TermHeight 40
+Assert-True ($geoWide.ListWidth -eq 59) 'config ListRatio drives geometry'
+Assert-True ((Get-HelixTuiConfig).DetailTitle -eq 'SMOKE') 'config DetailTitle set'
+$tmpJson = Join-Path $PSScriptRoot 'smoke-config.tmp.json'
+try {
+    Set-Content -LiteralPath $tmpJson -Value '{"MinWidth": 42, "ConsoleTitle": "LOG"}' -Encoding UTF8
+    Import-HelixTuiConfig -Path $tmpJson | Out-Null
+    $imported = Get-HelixTuiConfig
+    Assert-True ($imported.MinWidth -eq 42 -and $imported.ConsoleTitle -eq 'LOG') 'config JSON import'
+} finally {
+    Remove-Item -LiteralPath $tmpJson -Force -ErrorAction SilentlyContinue
+}
+$reset = Reset-HelixTuiConfig
+Assert-True ($reset.DetailTitle -eq 'DETAILS & STATUS' -and $reset.MinWidth -eq 60) 'config reset restores defaults'
+
+# Items: entries load into the TUI config and normalize to items.
+Set-HelixTuiConfig -Items @(
+    @{ Id = 'one'; Label = 'First'; Detail = @('Line 1', 'Line 2'); Action = { param($item) "ran $($item.Id)" } }
+    'Second plain'
+) | Out-Null
+$loadedItems = @((Get-HelixTuiConfig).Items)
+Assert-True ($loadedItems.Count -eq 2) 'config Items loaded'
+$normalized = ConvertTo-HelixTuiItem -Item $loadedItems[0]
+Assert-True ($normalized.Id -eq 'one' -and $normalized.Label -eq 'First' -and $normalized.DetailLines.Count -eq 2 -and $normalized.Action -is [scriptblock]) 'item normalization (hashtable+action)'
+$plain = ConvertTo-HelixTuiItem -Item 'Just a label'
+Assert-True ($plain.Label -eq 'Just a label' -and $plain.Id -eq 'Just a label' -and $null -eq $plain.Action) 'item normalization (string)'
+$tmpItemsJson = Join-Path $PSScriptRoot 'smoke-items.tmp.json'
+try {
+    Set-Content -LiteralPath $tmpItemsJson -Value '{"Items": [{"Id": "json1", "Label": "From JSON", "Detail": "JSON detail"}]}' -Encoding UTF8
+    Import-HelixTuiConfig -Path $tmpItemsJson | Out-Null
+    $jsonItems = @((Get-HelixTuiConfig).Items)
+    Assert-True ($jsonItems.Count -eq 1 -and $jsonItems[0].Label -eq 'From JSON') 'config JSON Items import'
+} finally {
+    Remove-Item -LiteralPath $tmpItemsJson -Force -ErrorAction SilentlyContinue
+}
+$null = Reset-HelixTuiConfig
+Assert-True (@((Get-HelixTuiConfig).Items).Count -eq 0) 'config reset clears Items'
 
 $glyphs = Get-TuiGlyphs
 Assert-True ($null -ne $glyphs) 'glyphs resolve'

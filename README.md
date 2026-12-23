@@ -37,6 +37,15 @@ while ($true) {
 
 See `examples/ThreePane-Demo.ps1` for a complete runnable loop (arrow-key selection, confirmation dialog, console pane).
 
+## Configuration
+
+Import the module, then configure it for your app — every key is optional and the engine reads the live config on every draw:
+
+- `Set-HelixTuiConfig` sets keys in code: `-GlyphMode Auto|Utf8|Oem|Ascii`, `-ListRatio` (0.1–0.9, default 0.38), `-MarginX`, `-MinWidth`/`-MinHeight`, `-DetailTitle`, `-ConsoleTitle`, `-LeftBorderColor`/`-DetailBorderColor` (console color names), `-ConsoleHistoryMax`, `-ConsolePlaceholder`.
+- `Get-HelixTuiConfig` returns the current effective settings; `Reset-HelixTuiConfig` restores defaults.
+- `Import-HelixTuiConfig -Path .\config.json` loads the same keys from a JSON file (unknown keys warn and are ignored).
+- **Entries:** the TUI's list/selection/detail content is data, not hard-coded — supply items (hashtables/objects with `Label` required, plus optional `Id`, `Detail`, and an `Action` scriptblock) via `Set-HelixTuiConfig -Items $items`, JSON `Items` (Id/Label/Detail), or `Invoke-HelixTui -Items $items` directly. `Invoke-HelixTui` then owns the loop: it renders the panes from your entries, handles Up/Down/Home/End/Enter/Q, shows the selected item's Detail, invokes its Action on Enter (returned strings go to the console pane), and returns the last selected item on exit. See `examples/ThreePane-Demo.ps1`.
+
 ## Exported surface
 
 - **Frame:** `Draw-ThreePane`, `Add-TuiConsoleLine`, `Reset-TuiFrame`, `Get-TuiGeometry`, `Get-TuiSize`, `Wrap-TextLines`, `Write-FrameBox`, `Write-TitleBar`, `Write-BottomBar`, `Format-ProgressLines`, and supporting row/box helpers.

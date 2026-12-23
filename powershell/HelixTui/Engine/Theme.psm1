@@ -30,6 +30,13 @@ function Get-TuiGlyphs {
         $mode = 'ascii'
     }
 
+    # HelixTui config override: GlyphMode Auto keeps the encoding
+    # detection above; Utf8/Oem/Ascii force a glyph set.
+    if (Get-Command Get-HelixTuiConfig -ErrorAction SilentlyContinue) {
+        $cfgMode = (Get-HelixTuiConfig).GlyphMode
+        if ($cfgMode -match '^(Utf8|Oem|Ascii)$') { $mode = $cfgMode.ToLower() }
+    }
+
     if ($mode -eq 'utf8') {
         return [pscustomobject]@{
             TL = [string][char]0x250C; TR = [string][char]0x2510; BL = [string][char]0x2514; BR = [string][char]0x2518

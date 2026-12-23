@@ -115,7 +115,13 @@ function Write-ConsolePane {
         $start = [Math]::Max(0, $Lines.Count - $inner)
         $tail = @($Lines[$start..($Lines.Count - 1)])
     }
-    if ($tail.Count -eq 0) { $tail = @('(no output yet — run an action)') }
+    if ($tail.Count -eq 0) {
+        $consolePlaceholder = '(no output yet — run an action)'
+        if (Get-Command Get-HelixTuiConfig -ErrorAction SilentlyContinue) {
+            $consolePlaceholder = [string](Get-HelixTuiConfig).ConsolePlaceholder
+        }
+        $tail = @($consolePlaceholder)
+    }
     Write-FrameBox -Title $Title -Lines $tail -Width $Width -Height $Height -Left $Left -TopRow $Top -Glyphs $Glyphs -BorderColor ([ConsoleColor]::DarkGray) -Inset $Inset -Colorize:$Colorize
 }
 
@@ -598,9 +604,13 @@ $script:PrevBottom = ''
 function Add-TuiConsoleLine {
     param([string]$Line)
     if ([string]::IsNullOrWhiteSpace($Line)) { return }
+    $maxHistory = 60
+    if (Get-Command Get-HelixTuiConfig -ErrorAction SilentlyContinue) {
+        $maxHistory = [int](Get-HelixTuiConfig).ConsoleHistoryMax
+    }
     $script:LastOutput += $Line
-    if ($script:LastOutput.Count -gt 60) {
-        $script:LastOutput = @($script:LastOutput[($script:LastOutput.Count - 60)..($script:LastOutput.Count - 1)])
+    if ($script:LastOutput.Count -gt $maxHistory) {
+        $script:LastOutput = @($script:LastOutput[($script:LastOutput.Count - $maxHistory)..($script:LastOutput.Count - 1)])
     }
 }
 
@@ -611,9 +621,15 @@ function Reset-TuiFrame {
 function Get-TuiGeometry {
     param([int]$TermWidth, [int]$TermHeight)
     $marginX = 1
+    $listRatio = 0.38
+    if (Get-Command Get-HelixTuiConfig -ErrorAction SilentlyContinue) {
+        $tuiCfg = Get-HelixTuiConfig
+        $marginX = [int]$tuiCfg.MarginX
+        $listRatio = [double]$tuiCfg.ListRatio
+    }
     $contentX = $marginX
     $contentW = [Math]::Max(10, $TermWidth - (2 * $marginX))
-    $listWidth = [Math]::Max(28, [int]($contentW * 0.38))
+    $listWidth = [Math]::Max(28, [int]($contentW * $listRatio))
     $detailWidth = $contentW - $listWidth - 1
     $layout = Get-PaneLayout $TermHeight
     return [pscustomobject]@{
@@ -637,15 +653,20 @@ function Draw-ThreePane {
         [string]$BottomLeft = '',
         [string]$BottomRight = ''
     )
+    $cfg = $null
+    if (Get-Command Get-HelixTuiConfig -ErrorAction SilentlyContinue) { $cfg = Get-HelixTuiConfig }
+    $consolePlaceholder = $(if ($cfg) { [string]$cfg.ConsolePlaceholder } else { '(no output yet — run an action)' })
     $glyphs = ConvertTo-FrameGlyphs (Get-TuiGlyphs)
     $size = Get-TuiSize
     if ($script:FrameDrawn -and ($size.Width -ne $script:DrawnW -or $size.Height -ne $script:DrawnH)) {
         $size = Wait-TuiSizeStable
         $script:FrameDrawn = $false
     }
-    if ($size.Width -lt 60 -or $size.Height -lt 18) {
+    $minWidth = $(if ($cfg) { [int]$cfg.MinWidth } else { 60 })
+    $minHeight = $(if ($cfg) { [int]$cfg.MinHeight } else { 18 })
+    if ($size.Width -lt $minWidth -or $size.Height -lt $minHeight) {
         Clear-Host
-        Write-Host 'Terminal too small (minimum 60x18). Resize and press any key.'
+        Write-Host "Terminal too small (minimum ${minWidth}x${minHeight}). Resize and press any key."
         $null = [Console]::ReadKey($true)
         $script:FrameDrawn = $false
         return (Get-TuiGeometry -TermWidth $size.Width -TermHeight $size.Height)
@@ -657,19 +678,23 @@ function Draw-ThreePane {
     if ($needsFull) {
         Clear-Host
         Write-TitleBar -Text $Title -RightText $RightText -Width $geo.ContentW -Glyphs $glyphs -Left $geo.ContentX
-        Write-FrameBox -Title $LeftTitle -Lines $LeftLines -Width $geo.ListWidth -Height $geo.PaneHeight -Left $geo.ContentX -Glyphs $glyphs -BorderColor ([ConsoleColor]::Cyan) -Inset 1 -Colorize
-        Write-FrameBox -Title 'DETAILS & STATUS' -Lines $detailWrp -Width $geo.DetailWidth -Height $geo.PaneHeight -Left ($geo.ContentX + $geo.ListWidth + 1) -Glyphs $glyphs -BorderColor ([ConsoleColor]::Gray) -Inset 1 -Colorize
-        Write-ConsolePane -Lines $script:LastOutput -Width $geo.ContentW -Top $geo.ConsoleTop -Height $geo.ConsoleH -Title 'CONSOLE' -Glyphs $glyphs -Inset 1 -Left $geo.ContentX -Colorize
+        $leftBorderColor = $(if ($cfg) { [ConsoleColor][string]$cfg.LeftBorderColor } else { [ConsoleColor]::Cyan })
+        $detailBorderColor = $(if ($cfg) { [ConsoleColor][string]$cfg.DetailBorderColor } else { [ConsoleColor]::Gray })
+        $detailTitle = $(if ($cfg) { [string]$cfg.DetailTitle } else { 'DETAILS & STATUS' })
+        $consoleTitle = $(if ($cfg) { [string]$cfg.ConsoleTitle } else { 'CONSOLE' })
+        Write-FrameBox -Title $LeftTitle -Lines $LeftLines -Width $geo.ListWidth -Height $geo.PaneHeight -Left $geo.ContentX -Glyphs $glyphs -BorderColor $leftBorderColor -Inset 1 -Colorize
+        Write-FrameBox -Title $detailTitle -Lines $detailWrp -Width $geo.DetailWidth -Height $geo.PaneHeight -Left ($geo.ContentX + $geo.ListWidth + 1) -Glyphs $glyphs -BorderColor $detailBorderColor -Inset 1 -Colorize
+        Write-ConsolePane -Lines $script:LastOutput -Width $geo.ContentW -Top $geo.ConsoleTop -Height $geo.ConsoleH -Title $consoleTitle -Glyphs $glyphs -Inset 1 -Left $geo.ContentX -Colorize
         Write-BottomBar -LeftText $BottomLeft -RightText $BottomRight -Width $geo.ContentW -Height $size.Height -Glyphs $glyphs -Left $geo.ContentX
         $script:PrevLeft = @(Get-DisplayedRows -Lines $LeftLines -InnerH ([Math]::Max(0, $geo.PaneHeight - 2)) -Mode 'Start')
         $script:PrevRight = @(Get-DisplayedRows -Lines $detailWrp -InnerH ([Math]::Max(0, $geo.PaneHeight - 2)) -Mode 'Start')
-        $script:PrevConsole = @(Get-DisplayedRows -Lines $script:LastOutput -InnerH ([Math]::Max(0, $geo.ConsoleH - 2)) -Mode 'End' -Placeholder '(no output yet — run an action)')
+        $script:PrevConsole = @(Get-DisplayedRows -Lines $script:LastOutput -InnerH ([Math]::Max(0, $geo.ConsoleH - 2)) -Mode 'End' -Placeholder $consolePlaceholder)
         $script:PrevBottom = $bottomKey
         $script:FrameDrawn = $true; $script:DrawnKey = $Key; $script:DrawnW = $size.Width; $script:DrawnH = $size.Height
     } else {
         $script:PrevLeft = @(Update-BoxContent -Lines $LeftLines -Width $geo.ListWidth -TopRow 3 -Height $geo.PaneHeight -Left $geo.ContentX -Mode 'Start' -PrevLines $script:PrevLeft -Inset 1 -Colorize)
         $script:PrevRight = @(Update-BoxContent -Lines $detailWrp -Width $geo.DetailWidth -TopRow 3 -Height $geo.PaneHeight -Left ($geo.ContentX + $geo.ListWidth + 1) -Mode 'Start' -PrevLines $script:PrevRight -Inset 1 -Colorize)
-        $script:PrevConsole = @(Update-BoxContent -Lines $script:LastOutput -Width $geo.ContentW -TopRow $geo.ConsoleTop -Height $geo.ConsoleH -Left $geo.ContentX -Mode 'End' -Placeholder '(no output yet — run an action)' -PrevLines $script:PrevConsole -Inset 1 -Colorize)
+        $script:PrevConsole = @(Update-BoxContent -Lines $script:LastOutput -Width $geo.ContentW -TopRow $geo.ConsoleTop -Height $geo.ConsoleH -Left $geo.ContentX -Mode 'End' -Placeholder $consolePlaceholder -PrevLines $script:PrevConsole -Inset 1 -Colorize)
         if ($bottomKey -ne $script:PrevBottom) {
             Update-BottomBarText -LeftText $BottomLeft -RightText $BottomRight -Width $geo.ContentW -Height $size.Height -Left $geo.ContentX
             $script:PrevBottom = $bottomKey
