@@ -1,6 +1,6 @@
 @{
     RootModule        = 'HelixTui.psm1'
-    ModuleVersion     = '0.3.0'
+    ModuleVersion     = '0.1.0'
     GUID              = '7f3a9c2e-4b81-4d2a-9e55-3c8a1b6d5e07'
     Author            = 'HELIX Origin'
     CompanyName       = 'HELIX Origin'
