@@ -4,6 +4,8 @@
 
 The frame is the proven three-pane layout — actions list (left), details & status (right), retained console output (bottom full-width), plus a 53px-style bottom key bar in console terms — with Unicode or ASCII glyphs, size-stable redraws, and content-only row updates between full draws.
 
+![HELIX TUI three-pane preview](https://raw.githubusercontent.com/HELIX-Origin-Dev/helix-tui/main/assets/tui-preview.png)
+
 ## Packages
 
 - **PowerShell 5.x** — `powershell/HelixTui` module for Windows PowerShell 5.1.
