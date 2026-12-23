@@ -13,8 +13,10 @@ The frame is the proven three-pane layout — actions list (left), details & sta
 
 - **PowerShell 5.x** — `powershell/HelixTui` module for Windows PowerShell 5.1.
 - **PowerShell 7.x** — the same module targets PowerShell 7+ (`pwsh`); one codebase, dual-host tested by the smoke test.
-- **Node** — planned, published to GitHub Packages for npm users; the Node version will be more advanced than the PowerShell ones because Node can do far more with a TUI.
-- Additional GitHub Packages ecosystems (Ruby/RubyGems, Java via Maven/Gradle, .NET via NuGet, Docker/OCI via ghcr.io) are planned as registry support allows.
+- **Node** — reserved for a future release (not in 0.1.0): will publish to GitHub Packages for npm users and be more advanced than the PowerShell ones because Node can do far more with a TUI.
+- Additional GitHub Packages ecosystems (Ruby/RubyGems, Java via Maven/Gradle, .NET via NuGet, Docker/OCI via ghcr.io) are likewise reserved for future releases as registry support allows.
+
+Versioning: HELIX TUI stays at **0.1.0** until its initial release actually exists — no version bumps on assumption. The initial release is gated on the maintainer testing the module in a real PowerShell script.
 
 ## Usage (PowerShell)
 
