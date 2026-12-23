@@ -1,0 +1,45 @@
+# ════════════════════════════════════════════════════════════════════════════
+#  Git ignore rules
+#
+#  Grouped by purpose (HELIX Origin grouped format). Build output and
+#  local artifacts are ignored; everything tracked here is source.
+# ════════════════════════════════════════════════════════════════════════════
+
+# ── Build output ───────────────────────────────────────────────────────────
+portal/_site/
+portal/data/*.json
+dist/
+build/
+
+# ── Secrets & credentials ──────────────────────────────────────────────────
+.env
+.env.*
+*.pfx
+*.cer
+*.key
+
+# ── Logs ───────────────────────────────────────────────────────────────────
+*.log
+logs/
+_logs/
+
+# ── Editors & tooling ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+
+# ── Agent artifacts ────────────────────────────────────────────────────────
+HANDOFF.md
+research/
+/.opencode/
+AGENTS.md
+CLAUDE.md
+/.cursor/
+/.continue/
+
+# ── OS artifacts ───────────────────────────────────────────────────────────
+Thumbs.db
+Desktop.ini
+
+# ── Scratch / temporary ────────────────────────────────────────────────────
+init-repo.bat
+*.tmp

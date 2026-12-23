@@ -1,0 +1,55 @@
+# HELIX TUI
+
+**HELIX TUI** is the reusable three-pane terminal UI engine from the HELIX PowerShell tools, packaged so any PowerShell script can embed it: install/import the module once, then call its functions directly from your own loop.
+
+The frame is the proven three-pane layout — actions list (left), details & status (right), retained console output (bottom full-width), plus a 53px-style bottom key bar in console terms — with Unicode or ASCII glyphs, size-stable redraws, and content-only row updates between full draws.
+
+## Packages
+
+- **PowerShell 5.x** — `powershell/HelixTui` module for Windows PowerShell 5.1.
+- **PowerShell 7.x** — the same module targets PowerShell 7+ (`pwsh`); one codebase, dual-host tested by the smoke test.
+- **Node** — planned, published to GitHub Packages for npm users; the Node version will be more advanced than the PowerShell ones because Node can do far more with a TUI.
+- Additional GitHub Packages ecosystems (Ruby/RubyGems, Java via Maven/Gradle, .NET via NuGet, Docker/OCI via ghcr.io) are planned as registry support allows.
+
+## Usage (PowerShell)
+
+```powershell
+Import-Module .\powershell\HelixTui\HelixTui.psd1 -Force
+
+Add-TuiConsoleLine 'My app started.'
+while ($true) {
+    $null = Draw-ThreePane -Key 'main' -Title 'My App' -LeftTitle 'ACTIONS' `
+        -LeftLines @('> One', '  Two') -DetailLines @('Details go here.') `
+        -BottomLeft '[Enter] Run  [Q] Quit' -BottomRight 'Ready'
+    $key = Read-TuiKey
+    if ($key.Key -eq [ConsoleKey]::Q) { break }
+    if ($key.Key -eq [ConsoleKey]::Enter) {
+        if (Read-TuiConfirmation -Prompt 'Run it?') { Add-TuiConsoleLine 'Ran.' }
+        Reset-TuiFrame
+    }
+}
+```
+
+See `examples/ThreePane-Demo.ps1` for a complete runnable loop (arrow-key selection, confirmation dialog, console pane).
+
+## Exported surface
+
+- **Frame:** `Draw-ThreePane`, `Add-TuiConsoleLine`, `Reset-TuiFrame`, `Get-TuiGeometry`, `Get-TuiSize`, `Wrap-TextLines`, `Write-FrameBox`, `Write-TitleBar`, `Write-BottomBar`, `Format-ProgressLines`, and supporting row/box helpers.
+- **Controls:** `Read-TuiKey`, `Read-TuiConfirmation`, `Read-TuiTextInput`, `Invoke-TuiMultiSelectList`, `Show-FolderPickerDialog`, `Get-TuiRightText`.
+- **Theme:** `Get-TuiGlyphs`, `Get-ConsoleDimensions`, `Write-TuiHeader`, `Write-TuiFooter`, panel row writers, `Get-RiskColor`.
+
+## Verify
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tests\Smoke.ps1
+```
+
+The smoke test imports the module, checks the exported surface and geometry math, and parses the demo — non-interactively, under Windows PowerShell 5.1 and pwsh 7+.
+
+## Origin
+
+The engine (`powershell/HelixTui/Engine/Theme.psm1`, `Frame.psm1`, `Controls.psm1`) is preserved verbatim from the HELIX PowerShell tools' shared three-pane UI; the Frame module was byte-identical across windows-utility-manager, windows-cfa-manager, and windows-mklink-tui.
+
+## License
+
+MIT — see `LICENSE`.
