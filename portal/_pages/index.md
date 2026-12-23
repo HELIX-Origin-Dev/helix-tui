@@ -19,9 +19,9 @@ hero:
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/assets/img/readme-banner-1280x320-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="/assets/img/readme-banner-1280x320-light.png" />
-    <img alt="HELIX TUI Banner" src="/assets/img/readme-banner-1280x320-dark.png" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/img/readme-banner-1280x320-dark.png?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="/assets/img/readme-banner-1280x320-light.png?v=2" />
+    <img alt="HELIX TUI Banner" src="/assets/img/readme-banner-1280x320-dark.png?v=2" width="100%" />
   </picture>
 </p>
 
