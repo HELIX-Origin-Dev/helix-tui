@@ -1,5 +1,8 @@
 # HELIX TUI
 
+> [!WARNING]
+> **Work in progress (WIP).** HELIX TUI is under active development and not yet released: the PowerShell module is scaffolded and smoke-tested, but APIs may change and the Node and other-ecosystem packages do not exist yet — don't depend on it in production scripts yet.
+
 **HELIX TUI** is the reusable three-pane terminal UI engine from the HELIX PowerShell tools, packaged so any PowerShell script can embed it: install/import the module once, then call its functions directly from your own loop.
 
 The frame is the proven three-pane layout — actions list (left), details & status (right), retained console output (bottom full-width), plus a 53px-style bottom key bar in console terms — with Unicode or ASCII glyphs, size-stable redraws, and content-only row updates between full draws.
