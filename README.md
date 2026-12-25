@@ -25,7 +25,7 @@ The frame is the proven three-pane layout — actions list (left), details & sta
 - **POSIX Bash 4+** — `bash/helix-tui.sh` provides sourceable Unicode/ASCII box drawing, exact-width title/hint/KV rows, alternate-screen helpers, and `tui_read_key` input decoding for Linux and macOS shell scripts.
 - Additional GitHub Packages ecosystems (Ruby/RubyGems, Java via Maven/Gradle, .NET via NuGet, Docker/OCI via ghcr.io) are reserved for future releases as registry support allows.
 
-Versioning: HELIX TUI is at **0.1.0** (initial release shipped after testing in a real PowerShell script) — no version bumps on assumption; versions change only at actual releases.
+Versioning: HELIX TUI is at **0.2.0** — no version bumps on assumption; versions change only at actual releases.
 
 ## Usage (PowerShell)
 

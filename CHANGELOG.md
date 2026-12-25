@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+Multi-language TUI release adding the zero-dependency Node.js ESM package (`@helix-origin-dev/helix-tui`) and POSIX Bash library alongside the PowerShell 5.1/7+ module.
+
 ### Added
 
 - **Node.js ESM package (`node/` → `@helix-origin-dev/helix-tui`):** zero-dependency three-pane TUI engine with `rounded`/`square`/`ascii` glyphs, visible-width row helpers, CSI+SS3 key decoding with split-escape holding, pure ring-buffer/cursor/prompt state helpers, exact `W×H` `renderThreePane()`, `runThreePaneApp()` terminal lifecycle runner, runnable demo (`node/examples/three-pane-demo.mjs`), and `node:test` unit suite.
