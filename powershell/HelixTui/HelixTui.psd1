@@ -6,7 +6,6 @@
     CompanyName       = 'HELIX Origin'
     Copyright         = '(c) HELIX Origin. MIT license.'
     Description       = 'Reusable HELIX three-pane TUI engine for PowerShell 5.1 and 7+ scripts: Draw-ThreePane frame rendering, console pane, key/text/confirmation controls, and multi-select lists.'
-    ProjectUri        = 'https://github.com/HELIX-Origin-Dev/HELIX-TUI'
     PowerShellVersion = '5.1'
     FunctionsToExport = @(
         'Get-HelixTuiConfig', 'Set-HelixTuiConfig', 'Reset-HelixTuiConfig', 'Import-HelixTuiConfig',
