@@ -8,7 +8,7 @@
 # silently when the asset already exists. Genuine failures open one
 # issue per run from the lab template (capacity skips never do).
 #
-# REPLACE markers: HELIX TUI, helix-tui, Clone https://github.com/HELIX-Origin-Dev/helix-tui.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1
+# REPLACE markers: HELIX TUI, helix-tui, Clone https://github.com/HELIX-Origin-Dev/HELIX-TUI.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1
 
 name: Release Scan
 run-name: "Release Scan · ${{ github.event_name }} · ${{ github.ref_name }}"
@@ -184,7 +184,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
           TAG: ${{ needs.package.outputs.tag }}
-          MANUAL_CMD: 'Clone https://github.com/HELIX-Origin-Dev/helix-tui.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1'
+          MANUAL_CMD: 'Clone https://github.com/HELIX-Origin-Dev/HELIX-TUI.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1'
         run: |
           set -uo pipefail
           ASSETS_AFTER=$(gh release view "$TAG" -R "${{ github.repository }}" --json assets --jq '.assets[].name')
@@ -275,7 +275,7 @@ jobs:
         if: always()
         uses: actions/checkout@v7
         with:
-          repository: HELIX-Origin-Dev/helix-test-lab
+          repository: HELIX-Origin-Dev/HELIX-Forge
           ref: main
           path: lab-templates
           token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
@@ -284,7 +284,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
           TAG: ${{ needs.package.outputs.tag || needs.check.outputs.tag }}
-          MANUAL_CMD: 'Clone https://github.com/HELIX-Origin-Dev/helix-tui.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1'
+          MANUAL_CMD: 'Clone https://github.com/HELIX-Origin-Dev/HELIX-TUI.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1'
         run: |
           set -uo pipefail
           mkdir -p final-assets

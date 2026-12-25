@@ -20,7 +20,7 @@
 #   skips: no issue, the hourly release-scan retries missing assets.
 # - Asset filenames: <slug>-<tag>-win.zip (PowerShell trio pattern).
 #
-# REPLACE markers: HELIX TUI, helix-tui, Clone https://github.com/HELIX-Origin-Dev/helix-tui.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1
+# REPLACE markers: HELIX TUI, helix-tui, Clone https://github.com/HELIX-Origin-Dev/HELIX-TUI.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1
 # (manual-build hint shown when the zip cannot be attached).
 
 name: Release
@@ -302,7 +302,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
           TAG: ${{ needs.package.outputs.tag }}
-          MANUAL_CMD: 'Clone https://github.com/HELIX-Origin-Dev/helix-tui.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1'
+          MANUAL_CMD: 'Clone https://github.com/HELIX-Origin-Dev/HELIX-TUI.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1'
         run: |
           set -uo pipefail
           ASSETS_AFTER=$(gh release view "$TAG" -R "${{ github.repository }}" --json assets --jq '.assets[].name')
@@ -393,7 +393,7 @@ jobs:
         if: always()
         uses: actions/checkout@v7
         with:
-          repository: HELIX-Origin-Dev/helix-test-lab
+          repository: HELIX-Origin-Dev/HELIX-Forge
           ref: main
           path: lab-templates
           token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
@@ -402,7 +402,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
           TAG: ${{ needs.package.outputs.tag || (github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name) }}
-          MANUAL_CMD: 'Clone https://github.com/HELIX-Origin-Dev/helix-tui.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1'
+          MANUAL_CMD: 'Clone https://github.com/HELIX-Origin-Dev/HELIX-TUI.git and Import-Module .\helix-tui\powershell\HelixTui\HelixTui.psd1'
         run: |
           set -uo pipefail
           mkdir -p final-assets

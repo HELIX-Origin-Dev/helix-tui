@@ -85,6 +85,12 @@ Assert-True (@((Get-HelixTuiConfig).Items).Count -eq 0) 'config reset clears Ite
 $glyphs = Get-TuiGlyphs
 Assert-True ($null -ne $glyphs) 'glyphs resolve'
 
+# VT escape coalescing map (PS 5.1 + WT VT-input fragmentation).
+Assert-True ((ConvertTo-TuiKeyFromEscape 'A').Key -eq [ConsoleKey]::UpArrow) 'escape map A=Up'
+Assert-True ((ConvertTo-TuiKeyFromEscape 'C').Key -eq [ConsoleKey]::RightArrow) 'escape map C=Right'
+Assert-True ((ConvertTo-TuiKeyFromEscape '5~').Key -eq [ConsoleKey]::PageUp) 'escape map 5~=PageUp'
+Assert-True ($null -eq (ConvertTo-TuiKeyFromEscape 'Z')) 'escape map unknown=null'
+
 # Cursor toggle must never throw (redirected hosts included).
 Set-TuiCursorVisible $false
 Set-TuiCursorVisible $true

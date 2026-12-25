@@ -2,8 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-The version source is the repository-root `VERSION` file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The version source is the repository-root `VERSION` file.
+
+## [Unreleased]
+
+### Added
+
+- **Node.js ESM package (`node/` → `@helix-origin-dev/helix-tui`):** zero-dependency three-pane TUI engine with `rounded`/`square`/`ascii` glyphs, visible-width row helpers, CSI+SS3 key decoding with split-escape holding, pure ring-buffer/cursor/prompt state helpers, exact `W×H` `renderThreePane()`, `runThreePaneApp()` terminal lifecycle runner, runnable demo (`node/examples/three-pane-demo.mjs`), and `node:test` unit suite.
+- **POSIX Bash library (`bash/helix-tui.sh`):** sourceable Bash 4+ helpers for Unicode/ASCII box drawing, exact-width title/hint/KV rows, alternate screen control, and `tui_read_key`, plus non-interactive smoke test (`tests/smoke-bash.sh`).
+- **Multi-language CI:** added `test-node` (ubuntu/macos/windows, Node 22) and `test-bash` (ubuntu/macos) jobs to `.github/workflows/ci.yml`.
 
 ## [0.1.0] - 2026-12-22
 

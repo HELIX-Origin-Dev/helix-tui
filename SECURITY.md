@@ -12,6 +12,6 @@
 
 If you discover a security flaw in HELIX TUI, please report it responsibly:
 
-- Open a **Private Security Advisory** on [GitHub Security Advisories](https://github.com/HELIX-Origin-Dev/helix-tui/security/advisories/new).
+- Open a **Private Security Advisory** on [GitHub Security Advisories](https://github.com/HELIX-Origin-Dev/HELIX-TUI/security/advisories/new).
 - Do not publicly disclose vulnerabilities before a fix is published.
 - Include the module file and function involved, reproduction steps, and expected vs. actual behavior.

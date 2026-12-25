@@ -7,6 +7,7 @@
 
 # ── Build output ───────────────────────────────────────────────────────────
 examples/robocopy-demo-data/
+node_modules/
 portal/_site/
 portal/data/*.json
 dist/

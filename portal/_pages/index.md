@@ -14,7 +14,7 @@ hero:
       url: /user/getting-started/
       style: primary
     - label: GitHub Repository
-      url: https://github.com/HELIX-Origin-Dev/helix-tui
+      url: https://github.com/HELIX-Origin-Dev/HELIX-TUI
 ---
 
 <p align="center">

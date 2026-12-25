@@ -6,6 +6,7 @@
     CompanyName       = 'HELIX Origin'
     Copyright         = '(c) HELIX Origin. MIT license.'
     Description       = 'Reusable HELIX three-pane TUI engine for PowerShell 5.1 and 7+ scripts: Draw-ThreePane frame rendering, console pane, key/text/confirmation controls, and multi-select lists.'
+    ProjectUri        = 'https://github.com/HELIX-Origin-Dev/HELIX-TUI'
     PowerShellVersion = '5.1'
     FunctionsToExport = @(
         'Get-HelixTuiConfig', 'Set-HelixTuiConfig', 'Reset-HelixTuiConfig', 'Import-HelixTuiConfig',
@@ -17,8 +18,8 @@
         'Get-DisplayedRows', 'Update-BoxContent', 'Format-BoxLine', 'Wrap-TextLines',
         'Get-ColorSegments', 'Limit-ColorSegments', 'Write-ColorizedRow', 'Format-ProgressLines',
         'Wait-TuiSizeStable', 'ConvertTo-FrameGlyphs', 'Get-TuiGeometry', 'Draw-ThreePane',
-        'Add-TuiConsoleLine', 'Reset-TuiFrame', 'Set-TuiCursorVisible',
-        'Read-TuiKey', 'Read-TuiConfirmation', 'Read-TuiTextInput',
+        'Add-TuiConsoleLine', 'Clear-TuiConsoleLine', 'Reset-TuiFrame', 'Set-TuiCursorVisible',
+        'Read-TuiKey', 'ConvertTo-TuiKeyFromEscape', 'Read-TuiConfirmation', 'Read-TuiTextInput',
         'Show-FolderPickerDialog', 'Invoke-TuiMultiSelectList', 'Get-TuiRightText',
         'ConvertTo-HelixTuiItem', 'Invoke-HelixTui'
     )
@@ -27,8 +28,10 @@
     AliasesToExport   = @()
     PrivateData       = @{
         PSData = @{
-            Tags       = @('HELIX', 'TUI', 'console', 'three-pane')
-            LicenseUri = 'https://opensource.org/licenses/MIT'
+            Tags           = @('HELIX', 'TUI', 'console', 'three-pane')
+            LicenseUri     = 'https://opensource.org/licenses/MIT'
+            ProjectUri     = 'https://github.com/HELIX-Origin-Dev/HELIX-TUI'
+            RepositoryUri  = 'https://github.com/HELIX-Origin-Dev/HELIX-TUI'
         }
     }
 }
