@@ -139,8 +139,9 @@ jobs:
           text = re.sub(r'\n{3,}', '\n\n', text).strip() + '\n'
           open("stable-notes.md", "w", encoding="utf-8").write(text)
           PYEOF
-          gh release create "$STABLE_TAG" -R "$REPO" --title "$DISPLAY_NAME $STABLE_TAG" --latest --notes-file stable-notes.md
+          gh release create "$STABLE_TAG" -R "$REPO" --draft --title "$DISPLAY_NAME $STABLE_TAG" --notes-file stable-notes.md
           gh release upload "$STABLE_TAG" promo-assets/* -R "$REPO" --clobber
+          gh release edit "$STABLE_TAG" -R "$REPO" --draft=false --latest
           echo "Promoted $RC_TAG -> $STABLE_TAG (Latest)."
 
   check:
