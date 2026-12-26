@@ -1,0 +1,6 @@
+{
+  "displayName": "HELIX TUI",
+  "slug": "helix-tui",
+  "ecosystem": "powershell",
+  "manualBuildCommand": "Clone https://github.com/HELIX-Origin-Dev/HELIX-TUI.git and Import-Module .\\helix-tui\\powershell\\HelixTui\\HelixTui.psd1"
+}

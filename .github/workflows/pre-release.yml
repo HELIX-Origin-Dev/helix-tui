@@ -61,93 +61,23 @@ jobs:
         uses: actions/checkout@v7
         with:
           token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
-      # Notes rendered from the matching CHANGELOG.md section into the
-      # org template. Keep changelog sections in that shape:
-      # '## [x.y.z] - YYYY-MM-DD' with '### Added/Changed/...' bodies.
+      - name: Checkout shared release renderer (HELIX-Forge)
+        uses: actions/checkout@v7
+        with:
+          repository: HELIX-Origin-Dev/HELIX-Forge
+          ref: main
+          path: lab-templates
+          token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Render release notes from CHANGELOG.md
         env:
           TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
-          set -euo pipefail
-          VERSION="${TAG#v}"
-          VERSION="${VERSION%%-*}"
-          SECTION=".release-section.md"
-          awk -v ver="$VERSION" '
-            $0 ~ "^## \\[" ver "\\]" { insec = 1; next }
-            /^## \[/ { if (insec) exit }
-            insec { print }
-          ' CHANGELOG.md > "$SECTION"
-          test -s "$SECTION"
-          DATE=$(grep -oE "^## \[$VERSION\] - [0-9]{4}-[0-9]{2}-[0-9]{2}" CHANGELOG.md | grep -oE "[0-9]{4}-[0-9]{2}-[0-9]{2}" || true)
-          PREV=$(grep -oE "^## \[[0-9]+\.[0-9]+\.[0-9]+\]" CHANGELOG.md | sed -E 's/^## \[([^]]+)\].*/\1/' | awk -v ver="$VERSION" 'found { print; exit } $0 == ver { found = 1 }')
-          PREV_TAG="${PREV:+v$PREV}"
-          if grep -q '^### Breaking' "$SECTION"; then BUMP="breaking (minor in 0.x)"; \
-          elif grep -q '^### Added' "$SECTION"; then BUMP="minor"; else BUMP="patch"; fi
-          sed -E \
-            -e 's/^### Added/### 🆕 Added/' \
-            -e 's/^### Changed/### 🧭 Changed/' \
-            -e 's/^### Fixed/### 🛠 Fixed/' \
-            -e 's/^### Security/### 🔐 Security/' \
-            -e 's/^### Deprecated/### ⏳ Deprecated/' \
-            -e 's/^### Removed/### 🗑 Removed/' \
-            -e 's/^### Breaking changes/### ⚠️ Breaking changes/' \
-            "$SECTION" > .release-section-rendered.md
-          awk 'NR>1 && /^  \S/ && prev != "" && prev !~ /^#/ { printf " %s", substr($0, 3); next } { if (NR>1) print ""; printf "%s", $0 } { prev = $0 } END { print "" }' .release-section-rendered.md > .release-section-unwrapped.md
-          mv .release-section-unwrapped.md .release-section-rendered.md
-          SUMMARY=$(awk '/^### /{exit} /^- /{exit} NF{print}' .release-section-rendered.md | head -3 | tr '\n' ' ' | sed 's/  */ /g; s/^ //; s/ $//')
-          {
-            echo "# 🎉 HELIX TUI $TAG"
-            echo ""
-            if [ -n "$SUMMARY" ]; then
-              echo "> $SUMMARY"
-            else
-              echo "> HELIX TUI $TAG — see What changed below."
-            fi
-            echo ""
-            echo "## 📊 Release at a glance"
-            echo ""
-            echo "| Field | Value |"
-            echo "|---|---|"
-            echo "| Version | \`$TAG\` |"
-            echo "| Released | \`${DATE:-unknown}\` |"
-            echo "| Previous version | \`${PREV_TAG:-—}\` |"
-            echo "| Bump | \`$BUMP\` |"
-            echo "| Reason | SemVer — see the CHANGELOG.md $VERSION section |"
-            if [ -n "$PREV_TAG" ]; then echo "| Comparison | \`$PREV_TAG...$TAG\` |"; fi
-            echo ""
-            echo "## 🔎 What changed"
-            echo ""
-            cat .release-section-rendered.md
-            echo ""
-            echo "## 🧭 Upgrade and action required"
-            echo ""
-            echo "| Audience | Action | Why |"
-            echo "|---|---|---|"
-            echo "| All users | Install $TAG | See What changed below; the packaging runner fills its slot at the bottom of these notes |"
-            echo ""
-            echo "## ✅ Verification"
-            echo ""
-            echo "| Check | Result | Evidence |"
-            echo "|---|---|---|"
-            echo "| Release notes | passed | Rendered from the CHANGELOG.md $VERSION section by this workflow |"
-            echo "| Platform assets | see slot below | Attached by the packaging runner, verifying its own build |"
-            echo "| Secret hygiene | passed | No secrets/local paths in tracked notes |"
-            echo ""
-            echo "## 🔗 Links"
-            echo ""
-            if [ -n "$PREV_TAG" ]; then echo "- Comparison: https://github.com/${{ github.repository }}/compare/$PREV_TAG...$TAG"; fi
-            echo "- Changelog: https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md"
-            echo ""
-            echo "## 🙏 Thanks"
-            echo ""
-            echo "Thanks to everyone who contributed."
-            echo ""
-            echo "## 🪟 Windows builds"
-            echo ""
-            echo "<!-- slot:windows-x64 -->"
-            echo '**x64**: *`Pending package upload.`*'
-            echo "<!-- /slot:windows-x64 -->"
-          } > .release-notes.md
+          node lab-templates/scripts/render-release-notes.mjs \
+            --config .github/release.json \
+            --changelog CHANGELOG.md \
+            --tag "$TAG" \
+            --repo "${{ github.repository }}" \
+            --out .release-notes.md
       - name: Publish GitHub Release (notes only — zip attached by the packaging runner)
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
