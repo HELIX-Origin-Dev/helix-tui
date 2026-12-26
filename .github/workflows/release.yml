@@ -103,7 +103,6 @@ jobs:
           OBJ_SHA=$(echo "$REF_JSON" | jq -r '.object.sha')
           if [ "$OBJ_TYPE" = "tag" ]; then RC_SHA=$(gh api "repos/$REPO/git/tags/$OBJ_SHA" --jq '.object.sha'); else RC_SHA="$OBJ_SHA"; fi
           echo "Resolved $RC_TAG -> commit $RC_SHA"
-          echo "step: list pre-release runs"
           RUNS=$(gh run list -R "$REPO" --workflow pre-release.yml --limit 20 --json databaseId,headBranch,headSha,status,conclusion 2>/dev/null || echo '[]')
           TARGET_RUN_IDS=$(echo "$RUNS" | jq -r --arg tag "$RC_TAG" --arg sha "$RC_SHA" '.[] | select(.headBranch==$tag or .headSha==$sha) | "\(.databaseId)|\(.status)|\(.conclusion)"')
           while IFS='|' read -r rid rstat rconc; do
@@ -114,7 +113,6 @@ jobs:
               if [ -n "$BAD_JOBS" ]; then echo "Refusing promotion — run $rid has genuine failed job(s): $BAD_JOBS"; exit 0; fi
             fi
           done <<< "$TARGET_RUN_IDS"
-          echo "step: check-runs"
           CHECK_BAD=$(GH_TOKEN="$TAG_PUSH_TOKEN" gh api "repos/$REPO/commits/$RC_SHA/check-runs" --jq '[.check_runs[] | select(.name != "Promote verified RC pre-release to stable" and (.status != "completed" or (.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "action_required"))) | "\(.name)(\(.status)/\(.conclusion // "none"))"] | join(", ")')
           if [ -n "$CHECK_BAD" ]; then
             echo "Refusing promotion — commit $RC_SHA has pending/failed check-runs: $CHECK_BAD"
@@ -124,10 +122,8 @@ jobs:
             echo "DRY RUN: $RC_TAG @ $RC_SHA is eligible for promotion to $STABLE_TAG."
             exit 0
           fi
-          echo "step: POST git/tags"
           TAG_OBJ_SHA=$(gh api -X POST "repos/$REPO/git/tags" -f tag="$STABLE_TAG" -f message="Release $STABLE_TAG (promoted from $RC_TAG)" -f object="$RC_SHA" -f type="commit" --jq '.sha')
-          echo "step: POST git/refs"
-          GH_TOKEN="$TAG_PUSH_TOKEN" gh api -X POST "repos/$REPO/git/refs" -f ref="refs/tags/$STABLE_TAG" -f sha="$TAG_OBJ_SHA" >/dev/null
+          gh api -X POST "repos/$REPO/git/refs" -f ref="refs/tags/$STABLE_TAG" -f sha="$TAG_OBJ_SHA" >/dev/null
           mkdir -p promo-assets
           gh release download "$RC_TAG" -R "$REPO" -D promo-assets --clobber
           rm -f promo-assets/SHA256SUMS.txt
